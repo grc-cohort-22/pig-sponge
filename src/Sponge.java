@@ -33,7 +33,27 @@ public class Sponge {
 
   // Implement your solution here!
   public static String spongeCase(String sentence) {
-    return null;
+    String words[] = sentence.split(" ");
+    String newSentence = "";
+
+    for(String word: words){
+      String currentWord = "";
+      for(int i = 0; i < word.length(); i++){
+        if(i % 2 == 0){
+          currentWord += word.substring(i,i+1).toLowerCase();
+        }else{
+          currentWord += word.substring(i,i+1).toUpperCase();
+        }
+      }
+      newSentence += currentWord + " ";
+
+    }
+
+    return newSentence.substring(0,newSentence.length()-1);
+
+    // Time Complexity (n) Where n is the length of string
+    // Space Complexity (n) Where n is the length of string
+
   }
 
 
