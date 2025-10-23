@@ -1,3 +1,7 @@
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+
 public class Pig {
 
     /*
@@ -26,7 +30,27 @@ public class Pig {
 
     // Implement your solution here!
     public static String pigLatin(String sentence) {
-        return null;
+        String newSentence = "";
+        HashSet<String> vowels = new HashSet<String>();
+        vowels.add("a");
+        vowels.add("e");
+        vowels.add("i");
+        vowels.add("o");
+        vowels.add("u");
+
+        String[] words = sentence.split(" ");
+
+        for(String word : words){
+            String firstLetter = word.substring(0,1);
+            if(vowels.contains(firstLetter)){
+                newSentence += word + " ";
+            }else{
+                newSentence += word.substring(1) + firstLetter + "ay ";
+            }
+        }
+           return newSentence.substring(0,newSentence.length()-1);
+
+
     }
 
 
