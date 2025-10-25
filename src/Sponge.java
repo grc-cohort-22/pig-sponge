@@ -1,19 +1,22 @@
 public class Sponge {
 
   /*
-   * Create a method "spongeCase" that takes a string consisting of one or more words 
-   * separated by spaces. It should return a new string converted to "sponge 
-   * case," where each word starts with a lowercase letter, and then alternates 
+   * Create a method "spongeCase" that takes a string consisting of one or more
+   * words
+   * separated by spaces. It should return a new string converted to "sponge
+   * case," where each word starts with a lowercase letter, and then alternates
    * between upper and lower case for each following letter in the word.
    *
    * Examples:
    *
-   * spongeCase("spongebob")  should return "sPoNgEbOb"
-   * spongeCase("Who are YOU calling A Pinhead")  should return "wHo aRe yOu cAlLiNg a pInHeAd"
-   * spongeCase("WHAT is UP my dude")  should return "wHaT iS uP mY dUdE"
-   * spongeCase("debí tirar más fotos") should return dEbÍ tIrAr mÁs fOtOs" (note the accents)
-   * spongeCase("E")  should return "e"
-   * spongeCase("e")  should return "e"
+   * spongeCase("spongebob") should return "sPoNgEbOb"
+   * spongeCase("Who are YOU calling A Pinhead") should return
+   * "wHo aRe yOu cAlLiNg a pInHeAd"
+   * spongeCase("WHAT is UP my dude") should return "wHaT iS uP mY dUdE"
+   * spongeCase("debí tirar más fotos") should return dEbÍ tIrAr mÁs fOtOs" (note
+   * the accents)
+   * spongeCase("E") should return "e"
+   * spongeCase("e") should return "e"
    * 
    * Hints:
    * There exist the following methods in java:
@@ -33,9 +36,33 @@ public class Sponge {
 
   // Implement your solution here!
   public static String spongeCase(String sentence) {
-    return null;
-  }
+    String[] strArray = sentence.split(" ");
+    String result = "";
+    int index = 0;
 
+    for (String str : strArray) {
+      char[] charArray = str.toCharArray();
+      String currentChar = "";
+
+      for (int i = 0; i < charArray.length; i++) {
+
+        if ((i + 1) % 2 == 1) {
+          currentChar += Character.toLowerCase(charArray[i]);
+        } else {
+          currentChar += Character.toUpperCase(charArray[i]);
+        }
+
+        result += currentChar;
+        currentChar = "";
+      }
+
+      if (index != strArray.length - 1) {
+        result += " ";
+      }
+      index++;
+    }
+    return result;
+  }
 
   // Method to help with testing, you do not need to read this.
   public static void assertEqual(int testNumber, String actual, String expected) {
