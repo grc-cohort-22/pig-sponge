@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class Sponge {
 
   /*
@@ -29,11 +32,35 @@ public class Sponge {
     assertEqual(4, spongeCase("debí tirar más fotos"), "dEbÍ tIrAr mÁs fOtOs");
     assertEqual(5, spongeCase("E"), "e");
     assertEqual(6, spongeCase("e"), "e");
+
+
   }
 
   // Implement your solution here!
   public static String spongeCase(String sentence) {
-    return null;
+
+    String newString = ""; // created newString to hold the built sentence
+
+    boolean upper = false; //track when to uppercase; resets after spaces
+
+    
+    for (int i = 0; i < sentence.length(); i++) { // looping through the length of sentence
+      char c = sentence.charAt(i); // gets the current character at position i
+
+      if (c == ' ') { 
+        newString += c; //append the space to the newString   
+        upper = false; //reset for the next word
+      } else {
+          if (upper) { // if the flag i true
+            newString += Character.toUpperCase(c); // uppercase current character
+          } else {
+            newString += Character.toLowerCase(c); // lowercase current character
+          }
+          upper = !upper; //flip the flag for the next character
+      }
+    }
+
+    return newString; //return newString
   }
 
 
