@@ -113,7 +113,6 @@ public class SpongeSolution {
       result += spongeSingleWord(word);
       result += " ";
     }
-
     // Remove the extra space at the end
     result = result.substring(0, result.length() - 1);
 
