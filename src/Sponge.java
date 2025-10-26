@@ -31,10 +31,49 @@ public class Sponge {
     assertEqual(6, spongeCase("e"), "e");
   }
 
+  // method 
+  //single string(word)
+  //Takes a string and converts the chars in the string to lower and upper case
+    // starts with lower case and switches to uppercase for the whole string
+
+
+    //Takes string(s) input and converts to an array of strings
+  // loop thru my input to see how many string or strings there
+  // while looping the strings then convert from method into spongecase and then add string array.
+
+
   // Implement your solution here!
   public static String spongeCase(String sentence) {
-    return null;
+    String words[] = sentence.split(" ");
+    String result =  "";
+
+
+    for(String word : words){
+      result += sponge(word) + " ";
+    }
+
+      result = result.substring(0 , result.length() - 1 );
+
+
+    
+    return result;
   }
+
+  public static String sponge(String word){
+    char[] array = word.toCharArray(); 
+    String newWord = "";
+    boolean letter = true;
+    for (char let : array){ 
+      if(letter){
+        newWord += Character.toLowerCase(let);
+      }else{
+        newWord += Character.toUpperCase(let);
+      }
+    letter = !letter;
+  }
+
+    return newWord;
+  };
 
 
   // Method to help with testing, you do not need to read this.

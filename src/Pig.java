@@ -1,3 +1,5 @@
+
+
 public class Pig {
 
     /*
@@ -24,10 +26,46 @@ public class Pig {
         assertEqual(5, pigLatin("e"), "e");
     }
 
+    //take in string(s)
+    //check if first letter is a vowel
+    //  if not vowel
+    //      alter so the first letter is now at the end and add on 'ay' the the end
+
+
     // Implement your solution here!
     public static String pigLatin(String sentence) {
-        return null;
-    }
+
+        String [] words = sentence.split(" ");
+        String result = "";
+
+        for( String word : words){
+
+                    result += singleWord(word);
+                    result += " ";
+                } 
+            
+        result = result.substring(0, result.length() -1 );
+
+
+        return result;
+
+        }
+
+        public static String singleWord(String word){
+
+            if(word.charAt(0) == 'a' ||word.charAt(0) == 'e' ||word.charAt(0) == 'i' ||word.charAt(0) == 'o' ||word.charAt(0) == 'u'){
+                  return word;
+            }
+
+            char fl = word.charAt(0);
+            word = word.substring(1);
+
+            word = word + fl;
+
+            return word + "ay";
+        }
+    
+    
 
 
 
