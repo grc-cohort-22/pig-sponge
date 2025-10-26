@@ -1,3 +1,5 @@
+
+
 public class Pig {
 
     /*
@@ -26,8 +28,37 @@ public class Pig {
 
     // Implement your solution here!
     public static String pigLatin(String sentence) {
-        return null;
-    }
+        //splitting the sentence into words
+        String[] words = sentence.split(" ");
+        StringBuilder result = new StringBuilder();
+
+        //This is for looping through each word
+        for (String word : words) { 
+        //check if the word starts w a vowel (aeiou)
+
+            char firstLetter = word.charAt(0);
+
+            if("aeiou".indexOf(firstLetter) != -1) {
+                //if so (vowel), keep it the same
+                result.append(word);
+            // move the first letter to the end and add ay
+            } else {
+                String converted = word.substring(1) + firstLetter + "ay";
+                result.append(converted);
+            }
+            // append " " is for adding a space between the words
+                result.append(" "); 
+ 
+            }
+            // trim the extra space
+          return result.toString().trim();  
+
+        }
+
+
+
+        
+    
 
 
 
