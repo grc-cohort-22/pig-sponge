@@ -26,7 +26,29 @@ public class Pig {
 
     // Implement your solution here!
     public static String pigLatin(String sentence) {
-        return null;
+        String result = "";
+        String[] words = sentence.split(" ");
+
+        for(String word: words){
+            char[] sentArr = word.toCharArray();
+            String firstLetter = "";
+
+            for(int i = 0; i < sentArr.length; i++){
+                if(i == 0 && !(sentArr[i] == 'a' || sentArr[i] == 'o' || sentArr[i] == 'e' || sentArr[i] == 'i' || sentArr[i] == 'u')){
+                    firstLetter = sentArr[i] + "";
+                }else{
+                    result += sentArr[i];
+                }
+            }
+            if(!firstLetter.isBlank()){
+                result += firstLetter + "ay";
+            }
+            result += " ";
+        }
+
+        result = result.substring(0, result.length()-1);
+
+        return result;
     }
 
 
