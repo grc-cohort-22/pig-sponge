@@ -26,7 +26,26 @@ public class Pig {
 
     // Implement your solution here!
     public static String pigLatin(String sentence) {
-        return null;
+        String[] word = sentence.split(" ");
+        String result = "";
+        for (int i = 0; i<word.length; i++) {
+            result+= pLatinWord(word[i]);
+            result+= " ";
+        }
+        result=result.strip();
+        return result;
+    }
+    public static String pLatinWord(String word) {
+        char startingChar = word.charAt(0);
+        String temp = "";
+        if (startingChar !='a' && startingChar !='e' && startingChar !='i' && startingChar !='o' && startingChar !='u') {
+        temp = word.substring(1);
+        temp += startingChar;
+        temp += "ay";
+        return temp;
+        } else {
+            return word;
+        }
     }
 
 
@@ -46,5 +65,7 @@ public class Pig {
         }
     }
     }
+
+
   
   

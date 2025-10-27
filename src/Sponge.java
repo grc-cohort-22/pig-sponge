@@ -33,10 +33,33 @@ public class Sponge {
 
   // Implement your solution here!
   public static String spongeCase(String sentence) {
-    return null;
+    String[] words = sentence.split(" ");
+    String result = "";
+    for (String word : words) {
+      result+=spongeCaseWord(word);
+      result+=" ";
+    }
+    result=result.trim();
+    return result;
   }
 
-
+  public static String spongeCaseWord(String word) {
+    char[] wordChars = word.toCharArray();
+    String result = "";
+    boolean isOdd = true;
+    for (char x : wordChars) {
+      if (!isOdd) {
+        x = Character.toUpperCase(x);
+        result+=x;
+        isOdd=true;
+      } else {
+        x = Character.toLowerCase(x);
+        result+=x;
+        isOdd=false;
+      }
+    }
+    return result;
+  }
   // Method to help with testing, you do not need to read this.
   public static void assertEqual(int testNumber, String actual, String expected) {
     if (!expected.equals(actual)) {
