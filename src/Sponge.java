@@ -32,9 +32,29 @@ public class Sponge {
   }
 
   // Implement your solution here!
+
   public static String spongeCase(String sentence) {
-    return null;
-  }
+    String result = "";
+    String[] words = sentence.split(" ");
+    
+    for (String word : words) {
+      word.toCharArray();
+      for (int i = 0; i < word.length(); i++){
+        if (i % 2 == 0){
+          result += Character.toLowerCase(word.charAt(i));
+        }
+        else{
+          result += Character.toUpperCase(word.charAt(i));
+        }
+      }
+      result += " ";
+
+    }
+    return result.trim();
+    }
+
+
+
 
 
   // Method to help with testing, you do not need to read this.
