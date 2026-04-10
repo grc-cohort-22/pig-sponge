@@ -43,10 +43,25 @@ public class Pig {
         */
        String result = "";
        String[] wordsArray = sentence.split(" ");
-       
+       for(String word : wordsArray){
+        char firstLetter = word.charAt(0);
+    
+        if(firstLetter == 'a' ||
+            firstLetter == 'e' ||
+            firstLetter == 'i' ||
+            firstLetter == 'o' ||
+            firstLetter == 'u'){
+                result += word += " ";
+            }
+            else{
+                String newWord = word.substring(1) + firstLetter + "ay"; // rebuild words that don't start with a vowel
+                result += newWord + " "; // append new words 
+
+            }
+        }
         
 
-       return result.trim();
+       return result.trim(); // trim whitespace
 
     }
 
