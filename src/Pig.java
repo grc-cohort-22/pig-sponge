@@ -51,14 +51,15 @@ public class Pig {
             firstLetter == 'i' ||
             firstLetter == 'o' ||
             firstLetter == 'u'){
-                result += word += " ";
+            result += word += " ";
             }
             else{
-                String newWord = word.substring(1) + firstLetter + "ay"; // rebuild words that don't start with a vowel
-                result += newWord + " "; // append new words 
-
+                word = word.substring(1) + firstLetter + "ay";
+                result += word + " ";
             }
+
         }
+
         
 
        return result.trim(); // trim whitespace
