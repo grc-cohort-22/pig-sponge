@@ -26,7 +26,44 @@ public class Pig {
 
     // Implement your solution here!
     public static String pigLatin(String sentence) {
-        return null;
+        /* pseudocode
+        Array for the sentence & its words to loop through
+        String dummy;
+
+        for (word in wordsArray){
+        if(word.charAt(0) == "vowel")
+
+        if consonant:
+        firstLetter = word.charAt(0);
+        word = sentence.substring(1);
+        word += firstLetter + "ay";
+
+        }
+        return word;
+        */
+       String result = "";
+       String[] wordsArray = sentence.split(" ");
+       for(String word : wordsArray){
+        char firstLetter = word.charAt(0);
+    
+        if(firstLetter == 'a' ||
+            firstLetter == 'e' ||
+            firstLetter == 'i' ||
+            firstLetter == 'o' ||
+            firstLetter == 'u'){
+            result += word += " ";
+            }
+            else{
+                word = word.substring(1) + firstLetter + "ay";
+                result += word + " ";
+            }
+
+        }
+
+        
+
+       return result.trim(); // trim whitespace
+
     }
 
 
